@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Julian Dimas — Portofolio</title>
+  <meta name="description" content="Portofolio personal Julian Dimas — tentang saya, wishlist, sosial media, dan musik favorit." />
+
+  <!-- ===== Tailwind CSS via CDN (styling cepat) ===== -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- ===== Font Awesome (untuk ikon sosmed & wishlist) ===== -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- ===== Google Fonts ===== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- ===== Konfigurasi Tailwind (warna & font kustom) ===== -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['"Space Grotesk"', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            ink:   '#0a0a0f',
+            ink2:  '#12121a',
+            purple: '#a855f7',
+            cyan:   '#22d3ee',
+            pink:   '#f472b6',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- ===== Custom CSS (animasi & efek estetik) ===== -->
+  <style>
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0a0a0f;
+      color: #e4e4e7;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-heading { font-family: 'Space Grotesk', sans-serif; }
+
+    /* --- Teks gradient beranimasi --- */
+    .gradient-text {
+      background: linear-gradient(135deg, #a855f7, #22d3ee, #f472b6);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradient-shift 6s ease infinite;
+    }
+    @keyframes gradient-shift {
+      0%, 100% { background-position: 0% 50%; }
+      50%      { background-position: 100% 50%; }
+    }
+
+    /* --- Blob latar beranimasi (efek glow halus) --- */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.35;
+      z-index: 0;
+      animation: float 14s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33%      { transform: translate(40px, -50px) scale(1.1); }
+      66%      { transform: translate(-30px, 30px) scale(0.95); }
+    }
+
+    /* --- Kartu glassmorphism --- */
+    .glass {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    /* --- Scroll reveal (muncul saat di-scroll) --- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* --- Cincin bercahaya di sekitar foto profil --- */
+    .profile-ring {
+      background: conic-gradient(from 0deg, #a855f7, #22d3ee, #f472b6, #a855f7);
+      animation: spin-slow 8s linear infinite;
+    }
+    @keyframes spin-slow { to { transform: rotate(360deg); } }
+
+    /* --- Equalizer (visualisasi musik) --- */
+    .eq { display: flex; align-items: flex-end; gap: 3px; height: 18px; }
+    .eq span {
+      width: 3px;
+      border-radius: 2px;
+      background: linear-gradient(to top, #22d3ee, #a855f7);
+      animation: eq 0.9s ease-in-out infinite;
+    }
+    .eq span:nth-child(2) { animation-delay: 0.2s; }
+    .eq span:nth-child(3) { animation-delay: 0.4s; }
+    .eq span:nth-child(4) { animation-delay: 0.1s; }
+    @keyframes eq {
+      0%, 100% { height: 4px; }
+      50%      { height: 18px; }
+    }
+    /* Equalizer hanya animasi saat lagu "diputar" */
+    .eq.paused span { animation-play-state: paused; height: 4px; }
+
+    /* --- Glow saat hover (tombol & kartu) --- */
+    .glow-hover { transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
+    .glow-hover:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 40px -10px rgba(168, 85, 247, 0.5);
+      border-color: rgba(168, 85, 247, 0.4);
+    }
+
+    /* --- Custom scrollbar --- */
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: #0a0a0f; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(#a855f7, #22d3ee);
+      border-radius: 10px;
+    }
+    ::selection { background: rgba(168, 85, 247, 0.4); color: #fff; }
+
+    /* --- Animasi panah scroll indicator --- */
+    @keyframes bounce-down {
+      0%, 100% { transform: translateY(0); opacity: 0.6; }
+      50%      { transform: translateY(8px); opacity: 1; }
+    }
+    .bounce-down { animation: bounce-down 2s ease-in-out infinite; }
+  </style>
+</head>
+
+<body class="relative">
+
+  <!-- ===================== BACKGROUND BLOBS ===================== -->
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+    <div class="blob w-96 h-96 bg-purple" style="top:-5%; left:-5%;"></div>
+    <div class="blob w-96 h-96 bg-cyan" style="top:40%; right:-10%; animation-delay:-4s;"></div>
+    <div class="blob w-80 h-80 bg-pink" style="bottom:-5%; left:30%; animation-delay:-8s;"></div>
+  </div>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header class="fixed top-0 inset-x-0 z-50 transition-all duration-300" id="navbar">
+    <nav class="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between">
+      <!-- Logo / Nama -->
+      <a href="#hero" class="font-heading text-xl font-bold gradient-text">Julian Dimas</a>
+
+      <!-- Menu desktop -->
+      <ul class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+        <li><a href="#hero"      class="hover:text-white transition-colors">Tentang Saya</a></li>
+        <li><a href="#wishlist"  class="hover:text-white transition-colors">Wishlist</a></li>
+        <li><a href="#sosmed"    class="hover:text-white transition-colors">Sosmed</a></li>
+        <li><a href="#musik"     class="hover:text-white transition-colors">Musik</a></li>
+      </ul>
+
+      <!-- Tombol hamburger (mobile) -->
+      <button id="menu-btn" class="md:hidden text-2xl text-gray-200" aria-label="Buka menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </nav>
+
+    <!-- Menu mobile (dropdown) -->
+    <div id="mobile-menu" class="md:hidden hidden glass mx-4 rounded-2xl overflow-hidden">
+      <ul class="flex flex-col text-gray-300 font-medium">
+        <li><a href="#hero"     class="mobile-link block px-6 py-4 hover:bg-white/5 transition-colors">Tentang Saya</a></li>
+        <li><a href="#wishlist" class="mobile-link block px-6 py-4 hover:bg-white/5 transition-colors">Wishlist</a></li>
+        <li><a href="#sosmed"   class="mobile-link block px-6 py-4 hover:bg-white/5 transition-colors">Sosmed</a></li>
+        <li><a href="#musik"    class="mobile-link block px-6 py-4 hover:bg-white/5 transition-colors">Musik</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ===================== HERO / TENTANG SAYA ===================== -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center px-5 pt-24 pb-16">
+    <div class="max-w-5xl mx-auto text-center relative z-10">
+      <!-- ===== FOTO PROFIL ===== -->
+      <!-- GANTI src di bawah dengan URL/foto kamu sendiri, contoh: src="foto-saya.jpg" -->
+      <div class="relative w-40 h-40 sm:w-48 sm:h-48 mx-auto mb-8">
+        <div class="absolute -inset-1.5 rounded-full profile-ring"></div>
+        <div class="absolute inset-0.5 rounded-full bg-ink"></div>
+        <!-- TODO: ganti gambar ini -->
+        <img
+          src="https://placehold.co/400x400/12121a/a855f7?text=JD&font=Space+Grotesk"
+          alt="Foto Julian Dimas"
+          class="relative w-full h-full object-cover rounded-full"
+        />
+        <span class="absolute bottom-1 right-1 w-6 h-6 bg-green-400 rounded-full border-4 border-ink"></span>
+      </div>
+
+      <!-- ===== TEKS SAMBUTAN ===== -->
+      <!-- TODO: ubah deskripsi sesuai kepribadian kamu -->
+      <p class="text-cyan font-medium tracking-wide mb-3 reveal">Halo, perkenalkan saya 👋</p>
+      <h1 class="font-heading text-5xl sm:text-7xl font-bold mb-5 reveal">
+        <span class="gradient-text">Julian Dimas</span>
+      </h1>
+      <p class="text-gray-400 text-lg max-w-2xl mx-auto leading-relaxed mb-9 reveal">
+        Seorang pelajar yang suka ngulik <span class="text-white font-medium">teknologi</span>,
+        <span class="text-white font-medium">musik</span>, dan hal-hal kreatif. Selalu penasaran,
+        selalu belajar, dan selalu berusaha jadi versi terbaik dari diri sendiri. ✨
+      </p>
+
+      <!-- ===== TOMBOL HUBUNGI SAYA ===== -->
+      <!-- GANTI href dengan email/sosmed kamu. Contoh: mailto:julian@email.com -->
+      <div class="flex flex-wrap items-center justify-center gap-4 reveal">
+        <a href="mailto:emailkamu@example.com"
+           class="group px-8 py-3.5 rounded-full font-medium text-white
+                  bg-gradient-to-r from-purple to-cyan
+                  hover:shadow-[0_8px_30px_-5px_rgba(168,85,247,0.6)]
+                  hover:scale-105 transition-all duration-300">
+          <i class="fa-solid fa-paper-plane mr-2 group-hover:translate-x-1 transition-transform"></i>
+          Hubungi Saya
+        </a>
+        <a href="#musik"
+           class="px-8 py-3.5 rounded-full font-medium text-gray-200 glass
+                  hover:bg-white/10 hover:scale-105 transition-all duration-300">
+          <i class="fa-solid fa-headphones mr-2"></i>Dengar Musik
+        </a>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <a href="#wishlist" class="absolute bottom-8 left-1/2 -translate-x-1/2 text-gray-500 bounce-down hidden sm:block">
+      <i class="fa-solid fa-chevron-down text-2xl"></i>
+    </a>
+  </section>
+
+  <!-- ===================== WISHLIST ===================== -->
+  <section id="wishlist" class="relative px-5 py-20">
+    <div class="max-w-6xl mx-auto relative z-10">
+      <div class="text-center mb-14 reveal">
+        <h2 class="font-heading text-4xl sm:text-5xl font-bold mb-3">My <span class="gradient-text">Wishlist</span></h2>
+        <p class="text-gray-400">Goal & keinginan yang lagi aku kejar 💫</p>
+      </div>
+
+      <!-- ===== GRID WISHLIST (5 kartu) ===== -->
+      <!-- TODO: ubah teks (judul, deskripsi, & ikon) sesuai wishlist kamu -->
+      <!-- Daftar ikon Font Awesome lain: fa-plane, fa-gamepad, fa-guitar, fa-mountain, dll -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Wishlist 1 -->
+        <div class="glass glow-hover rounded-3xl p-7 reveal">
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl mb-5
+                      bg-purple/20 text-purple">
+            <i class="fa-solid fa-laptop-code"></i>
+          </div>
+          <h3 class="font-heading text-xl font-semibold mb-2">Setup PC Impian</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Nabung buat rakit PC gaming + coding setup yang estetik dan powerful.</p>
+        </div>
+
+        <!-- Wishlist 2 -->
+        <div class="glass glow-hover rounded-3xl p-7 reveal">
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl mb-5
+                      bg-cyan/20 text-cyan">
+            <i class="fa-solid fa-plane-departure"></i>
+          </div>
+          <h3 class="font-heading text-xl font-semibold mb-2">Liburan ke Jepang</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Ngelihat sakura, main ke Tokyo, dan nyobain kultur + teknologi di sana.</p>
+        </div>
+
+        <!-- Wishlist 3 -->
+        <div class="glass glow-hover rounded-3xl p-7 reveal">
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl mb-5
+                      bg-pink/20 text-pink">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <h3 class="font-heading text-xl font-semibold mb-2">Lulus Cumlaude</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Menyelesaikan kuliah dengan predikat cumlaude dan IPK di atas 3.7.</p>
+        </div>
+
+        <!-- Wishlist 4 -->
+        <div class="glass glow-hover rounded-3xl p-7 reveal">
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl mb-5
+                      bg-purple/20 text-purple">
+            <i class="fa-solid fa-guitar"></i>
+          </div>
+          <h3 class="font-heading text-xl font-semibold mb-2">Belajar Gitar</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Bisa mainin lagu-lagu favorit dan nge-jam bareng teman di akhir pekan.</p>
+        </div>
+
+        <!-- Wishlist 5 -->
+        <div class="glass glow-hover rounded-3xl p-7 reveal">
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl mb-5
+                      bg-cyan/20 text-cyan">
+            <i class="fa-solid fa-camera-retro"></i>
+          </div>
+          <h3 class="font-heading text-xl font-semibold mb-2">Kamera Analog</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Beli kamera film buat dokumentasi momen-momen estetik sehari-hari.</p>
+        </div>
+
+        <!-- Kartu "lebih banyak" (bonus, biar grid rapi) -->
+        <div class="glass rounded-3xl p-7 reveal flex flex-col items-center justify-center text-center min-h-[180px]">
+          <p class="text-gray-500 text-sm">Wishlist terus bertambah...<br>stay tuned! 🚀</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SOSIAL MEDIA ===================== -->
+  <section id="sosmed" class="relative px-5 py-20">
+    <div class="max-w-4xl mx-auto text-center relative z-10">
+      <div class="mb-14 reveal">
+        <h2 class="font-heading text-4xl sm:text-5xl font-bold mb-3">Connect <span class="gradient-text">With Me</span></h2>
+        <p class="text-gray-400">Yuk terhubung & say hi di sosial media! 🤝</p>
+      </div>
+
+      <!-- ===== IKON SOSMED ===== -->
+      <!-- TODO: ganti href setiap ikon dengan link akun kamu -->
+      <div class="flex flex-wrap items-center justify-center gap-5 sm:gap-6 reveal">
+
+        <!-- Instagram -->
+        <a href="https://instagram.com/username_kamu" target="_blank" rel="noopener"
+           class="group w-16 h-16 sm:w-20 sm:h-20 glass rounded-2xl flex items-center justify-center text-2xl text-gray-300
+                  hover:bg-[#E1306c] hover:text-white hover:scale-110 hover:-translate-y-2 transition-all duration-300"
+           aria-label="Instagram">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+
+        <!-- TikTok -->
+        <a href="https://tiktok.com/@username_kamu" target="_blank" rel="noopener"
+           class="group w-16 h-16 sm:w-20 sm:h-20 glass rounded-2xl flex items-center justify-center text-2xl text-gray-300
+                  hover:bg-white hover:text-black hover:scale-110 hover:-translate-y-2 transition-all duration-300"
+           aria-label="TikTok">
+          <i class="fa-brands fa-tiktok"></i>
+        </a>
+
+        <!-- GitHub -->
+        <a href="https://github.com/username_kamu" target="_blank" rel="noopener"
+           class="group w-16 h-16 sm:w-20 sm:h-20 glass rounded-2xl flex items-center justify-center text-2xl text-gray-300
+                  hover:bg-white hover:text-black hover:scale-110 hover:-translate-y-2 transition-all duration-300"
+           aria-label="GitHub">
+          <i class="fa-brands fa-github"></i>
+        </a>
+
+        <!-- Spotify -->
+        <a href="https://open.spotify.com/user/username_kamu" target="_blank" rel="noopener"
+           class="group w-16 h-16 sm:w-20 sm:h-20 glass rounded-2xl flex items-center justify-center text-2xl text-gray-300
+                  hover:bg-[#1DB954] hover:text-white hover:scale-110 hover:-translate-y-2 transition-all duration-300"
+           aria-label="Spotify">
+          <i class="fa-brands fa-spotify"></i>
+        </a>
+
+        <!-- YouTube -->
+        <a href="https://youtube.com/@username_kamu" target="_blank" rel="noopener"
+           class="group w-16 h-16 sm:w-20 sm:h-20 glass rounded-2xl flex items-center justify-center text-2xl text-gray-300
+                  hover:bg-[#FF0000] hover:text-white hover:scale-110 hover:-translate-y-2 transition-all duration-300"
+           aria-label="YouTube">
+          <i class="fa-brands fa-youtube"></i>
+        </a>
+
+        <!-- Discord -->
+        <a href="https://discord.com/users/username_kamu" target="_blank" rel="noopener"
+           class="group w-16 h-16 sm:w-20 sm:h-20 glass rounded-2xl flex items-center justify-center text-2xl text-gray-300
+                  hover:bg-[#5865F2] hover:text-white hover:scale-110 hover:-translate-y-2 transition-all duration-300"
+           aria-label="Discord">
+          <i class="fa-brands fa-discord"></i>
+        </a>
+
+        <!-- Email -->
+        <a href="mailto:emailkamu@example.com"
+           class="group w-16 h-16 sm:w-20 sm:h-20 glass rounded-2xl flex items-center justify-center text-2xl text-gray-300
+                  hover:bg-cyan hover:text-white hover:scale-110 hover:-translate-y-2 transition-all duration-300"
+           aria-label="Email">
+          <i class="fa-solid fa-envelope"></i>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MUSIK FAVORIT ===================== -->
+  <section id="musik" class="relative px-5 py-20">
+    <div class="max-w-4xl mx-auto relative z-10">
+      <div class="text-center mb-14 reveal">
+        <h2 class="font-heading text-4xl sm:text-5xl font-bold mb-3">Favorite <span class="gradient-text">Vibes</span></h2>
+        <p class="text-gray-400">Soundtrack yang nemenin hari-hariku 🎧</p>
+      </div>
+
+      <!-- ===== DAFTAR MUSIK — lagu rohani (Narwastu) ===== -->
+      <!--
+        TODO: taruh file MP3 kamu di folder "musik" (sebelah file index.html),
+        lalu pastikan NAMA FILE cocok dengan data-src di tiap kartu:
+          • musik/membasuh.mp3
+          • musik/o-tuan.mp3
+          • musik/penjaga-hati.mp3
+          • musik/hal-hebat.mp3
+        Catatan: file lagu TIDAK ikut disertakan di sini (berhak cipta),
+        jadi player baru akan mengeluarkan suara setelah kamu menambahkan
+        sendiri file .mp3-nya ke folder "musik".
+        TODO: ubah judul/artis bila perlu sesuai versi lagumu.
+      -->
+      <div class="flex flex-col gap-4 reveal">
+
+        <!-- Lagu 1 -->
+        <div class="music-card glass glow-hover rounded-2xl p-4 flex items-center gap-4" data-src="musik/membasuh.mp3">
+          <div class="relative w-16 h-16 rounded-xl overflow-hidden shrink-0
+                      bg-gradient-to-br from-purple to-pink flex items-center justify-center text-2xl text-white">
+            <i class="fa-solid fa-music"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3 class="font-heading font-semibold truncate">Membasuh</h3>
+            <p class="text-gray-400 text-sm truncate">Narwastu</p>
+            <!-- progress bar (klik untuk loncat ke detik tertentu) -->
+            <div class="mt-2 progress-track h-1.5 rounded-full bg-white/10 overflow-hidden cursor-pointer">
+              <div class="progress-fill h-full w-0 rounded-full bg-gradient-to-r from-cyan to-purple"></div>
+            </div>
+            <div class="flex justify-between text-[11px] text-gray-500 mt-1 font-mono">
+              <span class="time-label">0:00</span>
+              <span class="duration-label">--:--</span>
+            </div>
+          </div>
+          <!-- equalizer + tombol play -->
+          <div class="eq mr-2"><span></span><span></span><span></span><span></span></div>
+          <button class="play-btn w-12 h-12 shrink-0 rounded-full bg-white/10 hover:bg-purple hover:scale-110 transition-all duration-300">
+            <i class="fa-solid fa-play text-sm"></i>
+          </button>
+        </div>
+
+        <!-- Lagu 2 -->
+        <div class="music-card glass glow-hover rounded-2xl p-4 flex items-center gap-4" data-src="musik/o-tuan.mp3">
+          <div class="relative w-16 h-16 rounded-xl overflow-hidden shrink-0
+                      bg-gradient-to-br from-cyan to-purple flex items-center justify-center text-2xl text-white">
+            <i class="fa-solid fa-music"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3 class="font-heading font-semibold truncate">O Tuan</h3>
+            <p class="text-gray-400 text-sm truncate">Narwastu</p>
+            <div class="mt-2 progress-track h-1.5 rounded-full bg-white/10 overflow-hidden cursor-pointer">
+              <div class="progress-fill h-full w-0 rounded-full bg-gradient-to-r from-cyan to-purple"></div>
+            </div>
+            <div class="flex justify-between text-[11px] text-gray-500 mt-1 font-mono">
+              <span class="time-label">0:00</span>
+              <span class="duration-label">--:--</span>
+            </div>
+          </div>
+          <div class="eq mr-2"><span></span><span></span><span></span><span></span></div>
+          <button class="play-btn w-12 h-12 shrink-0 rounded-full bg-white/10 hover:bg-purple hover:scale-110 transition-all duration-300">
+            <i class="fa-solid fa-play text-sm"></i>
+          </button>
+        </div>
+
+        <!-- Lagu 3 -->
+        <div class="music-card glass glow-hover rounded-2xl p-4 flex items-center gap-4" data-src="musik/penjaga-hati.mp3">
+          <div class="relative w-16 h-16 rounded-xl overflow-hidden shrink-0
+                      bg-gradient-to-br from-pink to-cyan flex items-center justify-center text-2xl text-white">
+            <i class="fa-solid fa-music"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3 class="font-heading font-semibold truncate">Penjaga Hati</h3>
+            <p class="text-gray-400 text-sm truncate">Narwastu</p>
+            <div class="mt-2 progress-track h-1.5 rounded-full bg-white/10 overflow-hidden cursor-pointer">
+              <div class="progress-fill h-full w-0 rounded-full bg-gradient-to-r from-cyan to-purple"></div>
+            </div>
+            <div class="flex justify-between text-[11px] text-gray-500 mt-1 font-mono">
+              <span class="time-label">0:00</span>
+              <span class="duration-label">--:--</span>
+            </div>
+          </div>
+          <div class="eq mr-2"><span></span><span></span><span></span><span></span></div>
+          <button class="play-btn w-12 h-12 shrink-0 rounded-full bg-white/10 hover:bg-purple hover:scale-110 transition-all duration-300">
+            <i class="fa-solid fa-play text-sm"></i>
+          </button>
+        </div>
+
+        <!-- Lagu 4 -->
+        <div class="music-card glass glow-hover rounded-2xl p-4 flex items-center gap-4" data-src="musik/hal-hebat.mp3">
+          <div class="relative w-16 h-16 rounded-xl overflow-hidden shrink-0
+                      bg-gradient-to-br from-purple to-cyan flex items-center justify-center text-2xl text-white">
+            <i class="fa-solid fa-music"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3 class="font-heading font-semibold truncate">Hal Hebat</h3>
+            <p class="text-gray-400 text-sm truncate">Narwastu</p>
+            <div class="mt-2 progress-track h-1.5 rounded-full bg-white/10 overflow-hidden cursor-pointer">
+              <div class="progress-fill h-full w-0 rounded-full bg-gradient-to-r from-cyan to-purple"></div>
+            </div>
+            <div class="flex justify-between text-[11px] text-gray-500 mt-1 font-mono">
+              <span class="time-label">0:00</span>
+              <span class="duration-label">--:--</span>
+            </div>
+          </div>
+          <div class="eq mr-2"><span></span><span></span><span></span><span></span></div>
+          <button class="play-btn w-12 h-12 shrink-0 rounded-full bg-white/10 hover:bg-purple hover:scale-110 transition-all duration-300">
+            <i class="fa-solid fa-play text-sm"></i>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Pemutar audio tunggal (dipakai bersama semua kartu di atas) -->
+      <audio id="audio-player" preload="metadata"></audio>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="relative px-5 py-10 border-t border-white/5">
+    <div class="max-w-6xl mx-auto text-center">
+      <p class="font-heading text-lg font-semibold gradient-text mb-2">Julian Dimas</p>
+      <p class="text-gray-500 text-sm">© 2026 — Dibuat dengan <i class="fa-solid fa-heart text-pink"></i> &amp; kopi ☕</p>
+    </div>
+  </footer>
+
+  <!-- ===================== JAVASCRIPT ===================== -->
+  <script>
+    /* ---------- 1. Navbar: efek solid saat scroll ---------- */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 30) {
+        navbar.classList.add('glass', 'shadow-lg');
+      } else {
+        navbar.classList.remove('glass', 'shadow-lg');
+      }
+    });
+
+    /* ---------- 2. Menu mobile: buka/tutup ---------- */
+    const menuBtn   = document.getElementById('menu-btn');
+    const mobileMenu= document.getElementById('mobile-menu');
+    const menuIcon  = menuBtn.querySelector('i');
+
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      menuIcon.classList.toggle('fa-bars');
+      menuIcon.classList.toggle('fa-xmark');
+    });
+
+    // Tutup menu mobile saat salah satu link diklik
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIcon.classList.add('fa-bars');
+        menuIcon.classList.remove('fa-xmark');
+      });
+    });
+
+    /* ---------- 3. Scroll reveal (animasi muncul) ---------- */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach((el, i) => {
+      el.style.transitionDelay = (i % 4) * 0.08 + 's'; // efek stagger halus
+      observer.observe(el);
+    });
+
+    /* ---------- 4. Music player: putar musik SUNGGUHAN ---------- */
+    const audio = document.getElementById('audio-player');
+    let currentCard = null; // kartu yang sedang aktif/diputar
+
+    // Format detik -> menik:detik (mis. 1:05)
+    function formatTime(sec) {
+      if (!sec || isNaN(sec)) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return m + ':' + String(s).padStart(2, '0');
+    }
+
+    // Kembalikan ikon & equalizer kartu ke keadaan "belum main"
+    function pauseCardUI(card) {
+      if (!card) return;
+      const btn = card.querySelector('.play-btn');
+      const icon = btn.querySelector('i');
+      const eq = card.querySelector('.eq');
+      btn.classList.remove('bg-purple');
+      eq.classList.add('paused');
+      icon.classList.add('fa-play');
+      icon.classList.remove('fa-pause');
+    }
+
+    // Set ikon & equalizer kartu ke keadaan "sedang main"
+    function playCardUI(card) {
+      if (!card) return;
+      const btn = card.querySelector('.play-btn');
+      const icon = btn.querySelector('i');
+      const eq = card.querySelector('.eq');
+      btn.classList.add('bg-purple');
+      eq.classList.remove('paused');
+      icon.classList.remove('fa-play');
+      icon.classList.add('fa-pause');
+    }
+
+    document.querySelectorAll('.music-card').forEach(card => {
+      const btn = card.querySelector('.play-btn');
+      const track = card.querySelector('.progress-track');
+
+      // Klik tombol play/pause
+      btn.addEventListener('click', () => {
+        const src = card.dataset.src;
+
+        // Klik kartu yang sama -> cukup toggol play/pause
+        if (currentCard === card) {
+          audio.paused ? audio.play() : audio.pause();
+          return;
+        }
+
+        // Pindah ke kartu lain -> reset tampilan kartu lama
+        if (currentCard) {
+          pauseCardUI(currentCard);
+          const oldFill = currentCard.querySelector('.progress-fill');
+          const oldTime = currentCard.querySelector('.time-label');
+          if (oldFill) oldFill.style.width = '0%';
+          if (oldTime) oldTime.textContent = '0:00';
+        }
+
+        // Muat lagu baru lalu putar
+        currentCard = card;
+        audio.src = src;
+        const fill = card.querySelector('.progress-fill');
+        if (fill) fill.style.width = '0%';
+        audio.play().catch(err => console.warn('Tidak bisa memutar audio:', err));
+      });
+
+      // Klik progress bar untuk loncat (seek) ke detik tertentu
+      track.addEventListener('click', (e) => {
+        if (currentCard !== card || !audio.duration) return;
+        const rect = track.getBoundingClientRect();
+        const pct = (e.clientX - rect.left) / rect.width;
+        audio.currentTime = Math.max(0, Math.min(1, pct)) * audio.duration;
+      });
+    });
+
+    // Saat audio benar-benar diputar -> update ikon kartu aktif
+    audio.addEventListener('play', () => { playCardUI(currentCard); });
+
+    // Saat di-pause -> kembalikan ikon kartu aktif
+    audio.addEventListener('pause', () => { pauseCardUI(currentCard); });
+
+    // Update progress bar + waktu berjalan (dipanggil berkala saat main)
+    audio.addEventListener('timeupdate', () => {
+      if (!currentCard) return;
+      const fill = currentCard.querySelector('.progress-fill');
+      const timeEl = currentCard.querySelector('.time-label');
+      const pct = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
+      if (fill) fill.style.width = pct + '%';
+      if (timeEl) timeEl.textContent = formatTime(audio.currentTime);
+    });
+
+    // Saat metadata siap -> tampilkan durasi total lagunya
+    audio.addEventListener('loadedmetadata', () => {
+      if (!currentCard) return;
+      const durEl = currentCard.querySelector('.duration-label');
+      if (durEl) durEl.textContent = formatTime(audio.duration);
+    });
+
+    // Saat lagu selesai -> reset tampilan kartu aktif
+    audio.addEventListener('ended', () => {
+      const fill = currentCard ? currentCard.querySelector('.progress-fill') : null;
+      pauseCardUI(currentCard);
+      if (fill) fill.style.width = '0%';
+    });
+  </script>
+</body>
+</html>
